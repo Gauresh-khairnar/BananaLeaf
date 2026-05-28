@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The New Banana Leaf Hotel | Authentic South Indian Luxury</title>
+  <meta name="description" content="Experience authentic South Indian luxury fine dining at The New Banana Leaf Hotel. Savor Ghee Roast Dosa, traditional Thali meals on banana leaves, and Elaneer Payasam.">
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- AOS Animation Library -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-darkBg text-creamWhite font-sans select-none overflow-x-hidden">
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor-dot hidden md:block"></div>
+  <div class="custom-cursor-outline hidden md:block"></div>
+
+  <!-- Cinematic Loading Screen -->
+  <div id="loader" class="fixed inset-0 z-[10000] flex items-center justify-center bg-[#FFFDF7] overflow-hidden">
+    <!-- Left Wing -->
+    <div class="absolute inset-0 loader-split-left"></div>
+    <!-- Right Wing -->
+    <div class="absolute inset-0 loader-split-right"></div>
+    
+    <!-- Loader Core Content -->
+    <div class="relative z-[10001] flex flex-col items-center justify-center text-center px-4 w-full max-w-lg">
+      
+      <!-- Scene 1: Sound-Wave Equalizer -->
+      <div class="sound-wave-container absolute flex items-end justify-center space-x-1.5 h-20 mb-8 pointer-events-none">
+        <span class="sound-wave-bar w-1 bg-goldYellow rounded-full h-8" style="animation-delay: 0.1s"></span>
+        <span class="sound-wave-bar w-1 bg-leafGreen rounded-full h-16" style="animation-delay: 0.2s"></span>
+        <span class="sound-wave-bar w-1 bg-goldYellow rounded-full h-12" style="animation-delay: 0.3s"></span>
+        <span class="sound-wave-bar w-1 bg-leafGreen/55 rounded-full h-6" style="animation-delay: 0.4s"></span>
+        <span class="sound-wave-bar w-1 bg-leafGreen rounded-full h-14" style="animation-delay: 0.5s"></span>
+        <span class="sound-wave-bar w-1 bg-goldYellow rounded-full h-10" style="animation-delay: 0.6s"></span>
+      </div>
+
+      <!-- Scene 2 & 3: Banana Leaf & Dishes Reveal -->
+      <div class="relative w-64 h-64 mb-6 flex items-center justify-center">
+        <!-- Rotating Golden Plate -->
+        <img id="loader-golden-plate" src="images/golden_plate.png" alt="Rotating Golden Plate" class="absolute w-48 h-48 object-contain filter drop-shadow-[0_15px_30px_rgba(46,125,50,0.15)] select-none pointer-events-none">
+        
+        <!-- Floating South Indian Food Dishes (Scene 3) -->
+        <!-- Dosa -->
+        <img class="loader-dish absolute w-36 h-36 object-contain filter drop-shadow-xl select-none pointer-events-none" src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=300&q=80" alt="Dosa" style="transform: translate(-10px, -20px)">
+        <!-- Idlis -->
+        <img class="loader-dish absolute w-28 h-28 object-contain filter drop-shadow-xl select-none pointer-events-none" src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=300&q=80" alt="Idli" style="transform: translate(30px, 30px)">
+        <!-- Coffee -->
+        <img class="loader-dish absolute w-24 h-24 object-contain filter drop-shadow-xl select-none pointer-events-none" src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=300&q=80" alt="Filter Coffee" style="transform: translate(-40px, 35px)">
+
+        <!-- Left Leaf Flap -->
+        <div class="leaf-flap absolute left-0 w-32 h-64 bg-leafGreen rounded-l-full origin-right border-r border-goldYellow/20 flex items-center justify-end pr-2 overflow-hidden shadow-2xl">
+          <!-- Leaf Vein Pattern SVG -->
+          <svg class="absolute inset-0 w-full h-full opacity-10 stroke-creamWhite" viewBox="0 0 100 200" fill="none">
+            <path d="M100 0 V200 M100 30 L40 10 M100 70 L30 50 M100 110 L25 90 M100 150 L35 130" stroke-width="2"/>
+          </svg>
+          <i class="fas fa-leaf text-goldYellow/15 text-7xl"></i>
+        </div>
+        <!-- Right Leaf Flap -->
+        <div class="leaf-flap absolute right-0 w-32 h-64 bg-leafGreen rounded-r-full origin-left border-l border-goldYellow/20 flex items-center justify-start pl-2 overflow-hidden shadow-2xl">
+          <svg class="absolute inset-0 w-full h-full opacity-10 stroke-creamWhite" viewBox="0 0 100 200" fill="none">
+            <path d="M0 0 V200 M0 30 L60 10 M0 70 L70 50 M0 110 L75 90 M0 150 L65 130" stroke-width="2"/>
+          </svg>
+          <i class="fas fa-leaf text-goldYellow/15 text-7xl"></i>
+        </div>
+
+        <!-- Steam Animation over food plate -->
+        <div class="steam-container">
+          <div class="steam-line"></div>
+          <div class="steam-line"></div>
+          <div class="steam-line"></div>
+        </div>
+      </div>
+
+      <!-- Scene 4: Hotel Name Reveal -->
+      <div id="loader-title-container" class="relative z-10 w-full mb-6">
+        <!-- Radial light rays behind text -->
+        <div class="light-rays-bg absolute -top-16 left-1/2 -translate-x-1/2 w-80 h-40 pointer-events-none -z-10 rounded-full"></div>
+        
+        <h2 class="shimmer-text font-heading font-black text-3xl md:text-4xl tracking-widest uppercase mb-2">
+          The New Banana Leaf
+        </h2>
+        <p class="text-[10px] md:text-xs text-leafGreen/85 font-bold tracking-widest uppercase mb-1">
+          Fresh Taste • Premium Dining Experience
+        </p>
+      </div>
+      
+      <!-- Scene 5: Circular Spice Loading Ring & Counter inside frosted glass pane -->
+      <div id="loader-percent-container" class="relative w-24 h-24 flex items-center justify-center glass-loader-panel rounded-2xl shadow-xl">
+        <!-- SVG Circular Ring -->
+        <svg class="absolute w-full h-full -rotate-90" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="40" class="stroke-leafGreen/10 fill-none" stroke-width="3.5" />
+          <circle id="loader-spice-circle" cx="50" cy="50" r="40" class="stroke-leafGreen fill-none transition-all duration-100" stroke-width="3.5" stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round" />
+        </svg>
+        <div class="font-heading font-black text-xl text-leafGreen flex items-baseline leading-none">
+          <span id="loader-percentage-num" class="text-2xl font-black">0</span>
+          <span class="text-xs text-leafGreen/70 ml-0.5 font-bold">%</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Three.js Ambient Particle System Canvas -->
+  <div id="three-canvas-container" class="fixed inset-0 w-full h-full -z-10 pointer-events-none opacity-40"></div>
+
+  <!-- Header / Navigation Bar -->
+  <header id="navbar" class="fixed top-0 left-0 w-full z-50 py-5 transition-all duration-500 bg-transparent">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center space-x-3 group">
+        <div class="w-10 h-10 bg-leafGreen rounded-full flex items-center justify-center border border-goldYellow/50 shadow-lg shadow-leafGreen/30 group-hover:rotate-12 transition-transform duration-300">
+          <i class="fas fa-leaf text-goldYellow text-lg"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-heading font-bold text-lg md:text-xl text-goldYellow tracking-wide leading-none">THE NEW BANANA LEAF</span>
+          <span class="text-[9px] uppercase tracking-widest text-creamWhite/50 mt-1">Authentic Luxury Dining</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden lg:flex items-center space-x-8">
+        <a href="index.html" class="font-medium text-goldYellow hover:text-goldYellow transition-colors relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-goldYellow">Home</a>
+        <a href="pages/menu.html" class="font-medium text-creamWhite/85 hover:text-goldYellow transition-colors relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-goldYellow hover:after:w-full after:transition-all">Menu</a>
+        <a href="pages/contact.html" class="font-medium text-creamWhite/85 hover:text-goldYellow transition-colors relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-goldYellow hover:after:w-full after:transition-all">Contact Us</a>
+      </nav>
+
+      <!-- Desktop Actions -->
+      <div class="hidden lg:flex items-center space-x-6">
+        <!-- Cart Icon -->
+        <button class="navbar-cart-icon relative w-10 h-10 rounded-full glass-card flex items-center justify-center hover:bg-goldYellow/15 transition-all border border-white/10" aria-label="View Cart">
+          <i class="fas fa-shopping-bag text-goldYellow"></i>
+          <span class="cart-count absolute -top-1 -right-1 w-5 h-5 bg-leafGreen border border-goldYellow/30 rounded-full flex items-center justify-center text-[10px] font-bold text-creamWhite transition-all">0</span>
+        </button>
+        <!-- Theme Toggle -->
+        <button class="theme-toggle-btn w-10 h-10 rounded-full glass-card flex items-center justify-center hover:bg-goldYellow/15 transition-all border border-white/10" aria-label="Toggle Theme">
+          <i class="fas fa-sun text-goldYellow"></i>
+        </button>
+        <!-- Book Table CTA -->
+        <a href="pages/contact.html#book-table" class="btn-glow px-6 py-2.5 bg-leafGreen border border-goldYellow/30 text-creamWhite font-heading font-semibold text-sm rounded-full shadow-lg shadow-leafGreen/40 hover:bg-leafGreen-dark hover:-translate-y-0.5 transform transition-all">
+          Book Table
+        </a>
+      </div>
+
+      <!-- Mobile Controls (Cart, Theme & Hamburger) -->
+      <div class="flex items-center space-x-3 lg:hidden">
+        <!-- Mobile Cart Icon -->
+        <button class="navbar-cart-icon relative w-9 h-9 rounded-full glass-card flex items-center justify-center hover:bg-goldYellow/15 transition-all border border-white/10" aria-label="View Cart">
+          <i class="fas fa-shopping-bag text-goldYellow"></i>
+          <span class="cart-count absolute -top-1 -right-1 w-4.5 h-4.5 bg-leafGreen border border-goldYellow/30 rounded-full flex items-center justify-center text-[9px] font-bold text-creamWhite transition-all">0</span>
+        </button>
+        <!-- Theme Toggle -->
+        <button class="theme-toggle-btn w-9 h-9 rounded-full glass-card flex items-center justify-center hover:bg-goldYellow/15 transition-all border border-white/10" aria-label="Toggle Theme">
+          <i class="fas fa-sun text-goldYellow"></i>
+        </button>
+        <!-- Mobile Menu Toggler -->
+        <button id="mobile-menu-btn" class="w-10 h-10 flex flex-col justify-center items-center space-y-1.5 focus:outline-none" aria-label="Toggle Menu">
+          <span class="w-6 h-0.5 bg-creamWhite transition-all duration-300"></span>
+          <span class="w-6 h-0.5 bg-creamWhite transition-all duration-300"></span>
+          <span class="w-6 h-0.5 bg-creamWhite transition-all duration-300"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-down Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden absolute top-full left-0 w-full bg-darkBg/95 border-b border-white/5 flex-col items-center py-8 space-y-6 shadow-2xl backdrop-blur-lg">
+      <a href="index.html" class="font-heading font-semibold text-lg text-goldYellow">Home</a>
+      <a href="pages/menu.html" class="font-heading font-semibold text-lg text-creamWhite/80 hover:text-goldYellow">Menu</a>
+      <a href="pages/contact.html" class="font-heading font-semibold text-lg text-creamWhite/80 hover:text-goldYellow">Contact Us</a>
+      <a href="pages/contact.html#book-table" class="px-8 py-3 bg-leafGreen border border-goldYellow/30 text-creamWhite font-heading font-semibold text-sm rounded-full shadow-lg">
+        Book Table
+      </a>
+    </div>
+  </header>
+
+  <!-- Fullscreen Cinematic Hero Banner -->
+  <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+    <!-- Slow zoom-in background image -->
+    <div class="absolute inset-0 z-0">
+      <div class="hero-zoom-bg w-full h-full bg-cover bg-center filter brightness-[0.35]" style="background-image: url('images/hero_bg.png');"></div>
+      <!-- Golden Ambient Gradient overlay -->
+      <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-darkBg/30 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-darkBg via-transparent to-darkBg"></div>
+    </div>
+
+    <!-- Background Leaf Textures Overlay -->
+    <div class="absolute inset-0 pointer-events-none opacity-5 mix-blend-overlay" style="background-image: url('images/banana_leaf_texture.png'); background-repeat: repeat; background-size: 350px;"></div>
+
+    <!-- Floating Leaf Particles Container -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden z-1" id="leaf-container"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center min-h-[85vh]">
+      <!-- Text details -->
+      <div class="lg:col-span-7 text-center lg:text-left flex flex-col justify-center items-center lg:items-start" data-aos="fade-right">
+        <!-- Floating Tagline -->
+        <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glass-card border border-goldYellow/20 mb-6 shadow-md">
+          <i class="fas fa-star text-goldYellow text-xs animate-spin-slow"></i>
+          <span class="text-xs uppercase tracking-widest text-goldYellow font-semibold">Award-Winning Culinary Legacy</span>
+        </div>
+        
+        <h1 class="font-heading font-black text-4xl sm:text-5xl md:text-6xl text-creamWhite leading-tight tracking-wide mb-6">
+          Experience <br>
+          <span id="typing-hero-text" class="text-goldYellow">Taste of South India</span>
+        </h1>
+        
+        <p class="text-base sm:text-lg text-creamWhite/70 leading-relaxed max-w-xl mb-8">
+          Welcome to Bengaluru's premier fine dining location, where age-old culinary secrets are served on traditional fresh banana leaves with a touch of modern luxury.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6 w-full sm:w-auto">
+          <a href="pages/menu.html" class="btn-glow px-8 py-3.5 bg-leafGreen border border-goldYellow/30 text-creamWhite font-heading font-bold rounded-full shadow-lg shadow-leafGreen/40 w-full sm:w-auto text-center transform hover:-translate-y-1 transition-all">
+            Explore Menu
+          </a>
+          <a href="pages/contact.html#book-table" class="px-8 py-3.5 bg-white/5 border border-white/10 hover:border-goldYellow/40 text-creamWhite hover:text-goldYellow font-heading font-bold rounded-full backdrop-blur-md w-full sm:w-auto text-center transform hover:-translate-y-1 transition-all">
+            Book Table
+          </a>
+        </div>
+      </div>
+
+      <!-- Rotating Cinematic Plate visual -->
+      <div class="lg:col-span-5 flex justify-center items-center" data-aos="fade-left" data-aos-delay="200">
+        <div class="relative w-72 h-72 sm:w-96 sm:h-96">
+          <!-- Outer glowing rings -->
+          <div class="absolute inset-0 rounded-full border-2 border-goldYellow/20 animate-spin-slow scale-105"></div>
+          <div class="absolute inset-4 rounded-full border border-leafGreen/30 animate-pulse-subtle"></div>
+          <!-- Main Food Plate image -->
+          <img src="images/golden_plate.png" alt="Signature Dish" class="w-full h-full object-contain filter drop-shadow-[0_20px_50px_rgba(46,125,50,0.5)] rotate-hover transition-transform duration-[10s] hover:rotate-45">
+          <!-- Floating icons/spices around the plate -->
+          <div class="absolute -top-4 -left-4 w-12 h-12 bg-white/5 backdrop-blur-md rounded-full flex items-center justify-center shadow-lg border border-white/10 animate-bounce" style="animation-duration: 4s">
+            <i class="fas fa-pepper-hot text-red-500"></i>
+          </div>
+          <div class="absolute -bottom-2 -right-2 w-10 h-10 bg-white/5 backdrop-blur-md rounded-full flex items-center justify-center shadow-lg border border-white/10 animate-bounce" style="animation-duration: 6s; animation-delay: 1s;">
+            <i class="fas fa-leaf text-leafGreen"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="py-24 bg-darkBg/50 relative overflow-hidden">
+    <!-- Ambience light glow -->
+    <div class="absolute -top-48 right-0 w-96 h-96 bg-leafGreen/10 rounded-full filter blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+      <!-- Image column -->
+      <div class="lg:col-span-5 order-2 lg:order-1 relative" data-aos="fade-right">
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-white/5 group">
+          <!-- Inner image -->
+          <img src="https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?auto=format&fit=crop&w=800&q=80" alt="Authentic South Indian Feast" class="w-full h-[450px] object-cover transition-transform duration-[3s] group-hover:scale-105 parallax-img">
+          <!-- Dark gold gradient vignette -->
+          <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-transparent to-transparent opacity-80"></div>
+        </div>
+        <!-- Absolute badge -->
+        <div class="absolute -bottom-6 -right-6 glass-card p-6 rounded-2xl border border-goldYellow/20 shadow-2xl flex items-center space-x-4 max-w-xs transform hover:scale-105 transition-all">
+          <div class="text-4xl font-heading font-black text-goldYellow">35+</div>
+          <div class="text-xs uppercase tracking-wider text-creamWhite/70 font-semibold leading-relaxed">Years of Traditional Recipe Perfection</div>
+        </div>
+      </div>
+
+      <!-- Text column -->
+      <div class="lg:col-span-7 order-1 lg:order-2 flex flex-col justify-center" data-aos="fade-left">
+        <h3 class="text-goldYellow font-heading font-semibold text-sm uppercase tracking-widest mb-3">Our Legacy</h3>
+        <h2 class="font-heading font-bold text-3xl md:text-4xl text-creamWhite mb-6 leading-tight">
+          Where Heritage Meets Culinary Art
+        </h2>
+        <p class="text-creamWhite/70 leading-relaxed mb-6">
+          Established in 1991, The New Banana Leaf Hotel has been a pioneer in preserving the sacred flavors of Dakshin Bharat. Our chefs combine freshly ground, handpicked spices, pure organic ghee, and home-churned butter to offer a meal that isn't just cooked, but crafted.
+        </p>
+        <p class="text-creamWhite/70 leading-relaxed mb-8">
+          Serving meals on banana leaves is an age-old tradition that infuses food with rich polyphenols, elevating taste while offering profound health benefits. Step inside to experience a dining luxury that stays true to its roots.
+        </p>
+        <div class="flex items-center space-x-8 border-t border-white/10 pt-8">
+          <div class="flex items-center space-x-3">
+            <i class="fas fa-seedling text-leafGreen text-2xl"></i>
+            <div>
+              <h4 class="font-heading font-semibold text-creamWhite">100% Organic</h4>
+              <p class="text-xs text-creamWhite/50">Ingredients sourced daily</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-3">
+            <i class="fas fa-fire-burner text-goldYellow text-2xl"></i>
+            <div>
+              <h4 class="font-heading font-semibold text-creamWhite">Clay Ovens</h4>
+              <p class="text-xs text-creamWhite/50">Slow cooked perfection</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Dishes Section -->
+  <section class="py-24 relative overflow-hidden">
+    <!-- Background lights -->
+    <div class="absolute -bottom-48 left-0 w-96 h-96 bg-goldYellow/5 rounded-full filter blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <!-- Section Title -->
+      <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+        <h3 class="text-leafGreen font-heading font-semibold text-sm uppercase tracking-widest mb-3">Signature Creations</h3>
+        <h2 class="font-heading font-bold text-3xl md:text-4xl text-creamWhite leading-tight">
+          Savor Our Chef's Specialties
+        </h2>
+        <div class="w-16 h-1 bg-goldYellow mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <!-- Food Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Card 1 -->
+        <div class="glass-card tilt-card rounded-3xl overflow-hidden p-6 border border-white/5 group hover:border-goldYellow/30 hover:shadow-2xl hover:shadow-goldYellow/5 transition-all" data-aos="fade-up" data-aos-delay="100">
+          <div class="relative w-full h-64 rounded-2xl overflow-hidden mb-6">
+            <!-- Steam Animation overlay -->
+            <div class="steam-container opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+              <div class="steam-line"></div>
+              <div class="steam-line"></div>
+              <div class="steam-line"></div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=500&q=80" alt="Ghee Roast Masala Dosa" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <!-- Price bubble -->
+            <div class="absolute bottom-4 right-4 bg-leafGreen border border-goldYellow/40 px-3 py-1.5 rounded-full text-sm font-heading font-bold text-creamWhite shadow-lg">
+              ₹180
+            </div>
+          </div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs uppercase tracking-widest text-goldYellow font-semibold">Breakfast / Tiffin</span>
+            <div class="flex items-center space-x-1 text-goldYellow text-xs">
+              <i class="fas fa-star"></i>
+              <span class="text-creamWhite font-medium text-xs">4.9</span>
+            </div>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-creamWhite mb-3 group-hover:text-goldYellow transition-colors">
+            Ghee Roast Masala Dosa
+          </h3>
+          <p class="text-sm text-creamWhite/60 leading-relaxed mb-6">
+            Crispy golden crepe fermented for 24 hours, brushed with clarified organic ghee, stuffed with seasoned potato mash.
+          </p>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-leafGreen-light font-semibold"><i class="fas fa-circle text-[8px] mr-1.5 text-leafGreen"></i> Pure Veg</span>
+            <button class="add-to-cart-dummy w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:bg-goldYellow hover:text-darkBg flex items-center justify-center transition-all">
+              <i class="fas fa-shopping-bag"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-card tilt-card rounded-3xl overflow-hidden p-6 border border-white/5 group hover:border-goldYellow/30 hover:shadow-2xl hover:shadow-goldYellow/5 transition-all" data-aos="fade-up" data-aos-delay="200">
+          <div class="relative w-full h-64 rounded-2xl overflow-hidden mb-6">
+            <!-- Steam Animation overlay -->
+            <div class="steam-container opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+              <div class="steam-line"></div>
+              <div class="steam-line"></div>
+              <div class="steam-line"></div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?auto=format&fit=crop&w=500&q=80" alt="Royal South Indian Thali" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <!-- Price bubble -->
+            <div class="absolute bottom-4 right-4 bg-leafGreen border border-goldYellow/40 px-3 py-1.5 rounded-full text-sm font-heading font-bold text-creamWhite shadow-lg">
+              ₹350
+            </div>
+          </div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs uppercase tracking-widest text-goldYellow font-semibold">Lunch Specials</span>
+            <div class="flex items-center space-x-1 text-goldYellow text-xs">
+              <i class="fas fa-star"></i>
+              <span class="text-creamWhite font-medium text-xs">5.0</span>
+            </div>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-creamWhite mb-3 group-hover:text-goldYellow transition-colors">
+            Royal South Indian Thali
+          </h3>
+          <p class="text-sm text-creamWhite/60 leading-relaxed mb-6">
+            A grand feast of 12 traditional delicacies including Ponni Rice, Sambhar, Rasam, Avial, Kootu, and Payasam, served on a banana leaf.
+          </p>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-leafGreen-light font-semibold"><i class="fas fa-circle text-[8px] mr-1.5 text-leafGreen"></i> Pure Veg</span>
+            <button class="add-to-cart-dummy w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:bg-goldYellow hover:text-darkBg flex items-center justify-center transition-all">
+              <i class="fas fa-shopping-bag"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-card tilt-card rounded-3xl overflow-hidden p-6 border border-white/5 group hover:border-goldYellow/30 hover:shadow-2xl hover:shadow-goldYellow/5 transition-all" data-aos="fade-up" data-aos-delay="300">
+          <div class="relative w-full h-64 rounded-2xl overflow-hidden mb-6">
+            <img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=500&q=80" alt="Elaneer Payasam" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <!-- Price bubble -->
+            <div class="absolute bottom-4 right-4 bg-leafGreen border border-goldYellow/40 px-3 py-1.5 rounded-full text-sm font-heading font-bold text-creamWhite shadow-lg">
+              ₹140
+            </div>
+          </div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs uppercase tracking-widest text-goldYellow font-semibold">Desserts</span>
+            <div class="flex items-center space-x-1 text-goldYellow text-xs">
+              <i class="fas fa-star"></i>
+              <span class="text-creamWhite font-medium text-xs">4.8</span>
+            </div>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-creamWhite mb-3 group-hover:text-goldYellow transition-colors">
+            Elaneer Payasam
+          </h3>
+          <p class="text-sm text-creamWhite/60 leading-relaxed mb-6">
+            Rich coconut-milk pudding infused with fresh tender coconut pulp, sweetened organic jaggery, cardamom, and roasted cashews.
+          </p>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-leafGreen-light font-semibold"><i class="fas fa-circle text-[8px] mr-1.5 text-leafGreen"></i> Pure Veg</span>
+            <button class="add-to-cart-dummy w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:bg-goldYellow hover:text-darkBg flex items-center justify-center transition-all">
+              <i class="fas fa-shopping-bag"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section class="py-24 bg-darkBg/75 relative">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+        <h3 class="text-goldYellow font-heading font-semibold text-sm uppercase tracking-widest mb-3">Quality Features</h3>
+        <h2 class="font-heading font-bold text-3xl md:text-4xl text-creamWhite leading-tight">
+          What Sets Our Kitchen Apart
+        </h2>
+        <div class="w-16 h-1 bg-leafGreen mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Feature 1 -->
+        <div class="glass-card p-8 rounded-3xl border border-white/5 text-center group hover:border-leafGreen/50 hover:shadow-2xl hover:shadow-leafGreen/5 transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+          <div class="w-16 h-16 bg-leafGreen/10 border border-leafGreen/30 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+            <i class="fas fa-carrot text-leafGreen text-2xl"></i>
+          </div>
+          <h4 class="font-heading font-bold text-lg text-creamWhite mb-3 group-hover:text-goldYellow transition-colors">Fresh Ingredients</h4>
+          <p class="text-sm text-creamWhite/60 leading-relaxed">
+            Vegetables harvested at dawn and stone-ground spices prepared daily for unmatched flavor.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="glass-card p-8 rounded-3xl border border-white/5 text-center group hover:border-goldYellow/50 hover:shadow-2xl hover:shadow-goldYellow/5 transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+          <div class="w-16 h-16 bg-goldYellow/10 border border-goldYellow/30 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+            <i class="fas fa-truck-fast text-goldYellow text-2xl"></i>
+          </div>
+          <h4 class="font-heading font-bold text-lg text-creamWhite mb-3 group-hover:text-goldYellow transition-colors">Express Service</h4>
+          <p class="text-sm text-creamWhite/60 leading-relaxed">
+            Hot and piping meals delivered to your table with efficiency and utmost care.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="glass-card p-8 rounded-3xl border border-white/5 text-center group hover:border-leafGreen/50 hover:shadow-2xl hover:shadow-leafGreen/5 transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+          <div class="w-16 h-16 bg-leafGreen/10 border border-leafGreen/30 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+            <i class="fas fa-mortar-pestle text-leafGreen text-2xl"></i>
+          </div>
+          <h4 class="font-heading font-bold text-lg text-creamWhite mb-3 group-hover:text-goldYellow transition-colors">Traditional Taste</h4>
+          <p class="text-sm text-creamWhite/60 leading-relaxed">
+            Secured recipes passed down generations to retain native flavors of Southern India.
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="glass-card p-8 rounded-3xl border border-white/5 text-center group hover:border-goldYellow/50 hover:shadow-2xl hover:shadow-goldYellow/5 transition-all duration-300" data-aos="fade-up" data-aos-delay="400">
+          <div class="w-16 h-16 bg-goldYellow/10 border border-goldYellow/30 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+            <i class="fas fa-users text-goldYellow text-2xl"></i>
+          </div>
+          <h4 class="font-heading font-bold text-lg text-creamWhite mb-3 group-hover:text-goldYellow transition-colors">Family Friendly</h4>
+          <p class="text-sm text-creamWhite/60 leading-relaxed">
+            A warm, premium and spacious dining environment for your family milestones.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="py-24 bg-darkBg relative overflow-hidden">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <!-- Header -->
+      <div class="mb-16" data-aos="fade-up">
+        <h3 class="text-leafGreen font-heading font-semibold text-sm uppercase tracking-widest mb-3">Happy Customers</h3>
+        <h2 class="font-heading font-bold text-3xl md:text-4xl text-creamWhite leading-tight">
+          Love Notes From Guests
+        </h2>
+        <div class="w-16 h-1 bg-goldYellow mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <!-- Testimonials Auto Slider Wrapper -->
+      <div id="testimonials-slider" class="relative min-h-[220px]">
+        
+        <!-- Slide 1 -->
+        <div class="testimonial-slide absolute inset-0 flex flex-col items-center justify-center transition-all duration-700">
+          <div class="glass-card max-w-3xl p-8 md:p-12 rounded-3xl border border-white/5 relative">
+            <i class="fas fa-quote-left text-5xl text-goldYellow/10 absolute top-6 left-6"></i>
+            <p class="text-base md:text-lg text-creamWhite/80 leading-relaxed mb-6 italic">
+              "The Ghee Roast Dosa is simply out of this world! You can taste the purity of the organic ghee and the crisp texture of the dosa is incredible. The service is fast and presentation on a banana leaf is beautiful."
+            </p>
+            <div class="font-heading font-bold text-goldYellow">Sanjay Nair</div>
+            <div class="text-xs text-creamWhite/50 mt-1 uppercase tracking-widest">Food Critic, Bangalore</div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="testimonial-slide absolute inset-0 flex flex-col items-center justify-center transition-all duration-700 hidden opacity-0 scale-95">
+          <div class="glass-card max-w-3xl p-8 md:p-12 rounded-3xl border border-white/5 relative">
+            <i class="fas fa-quote-left text-5xl text-goldYellow/10 absolute top-6 left-6"></i>
+            <p class="text-base md:text-lg text-creamWhite/80 leading-relaxed mb-6 italic">
+              "An absolutely premium luxury experience. Serving thali on banana leaves is an authentic touch, and their Elaneer Payasam is a must-try masterpiece. Leafy, the suggestion chatbot, was incredibly helpful!"
+            </p>
+            <div class="font-heading font-bold text-goldYellow">Dr. Meera Krishnan</div>
+            <div class="text-xs text-creamWhite/50 mt-1 uppercase tracking-widest">Professor</div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="testimonial-slide absolute inset-0 flex flex-col items-center justify-center transition-all duration-700 hidden opacity-0 scale-95">
+          <div class="glass-card max-w-3xl p-8 md:p-12 rounded-3xl border border-white/5 relative">
+            <i class="fas fa-quote-left text-5xl text-goldYellow/10 absolute top-6 left-6"></i>
+            <p class="text-base md:text-lg text-creamWhite/80 leading-relaxed mb-6 italic">
+              "We booked a family table of 15 for my father's birthday. The reservation experience was seamless and the meals were served piping hot. Incredible taste, warm hospitality. Five stars!"
+            </p>
+            <div class="font-heading font-bold text-goldYellow">Rohan Deshmukh</div>
+            <div class="text-xs text-creamWhite/50 mt-1 uppercase tracking-widest">Tech Lead</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Testimonial Slider Dots Navigation -->
+      <div id="testimonials-dots" class="flex items-center justify-center space-x-3 mt-10"></div>
+    </div>
+  </section>
+
+  <!-- Instagram Gallery Section -->
+  <section class="py-24 bg-darkBg/50 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="flex flex-col md:flex-row items-center justify-between mb-16" data-aos="fade-up">
+        <div>
+          <h3 class="text-leafGreen font-heading font-semibold text-sm uppercase tracking-widest mb-3">Instagram Moments</h3>
+          <h2 class="font-heading font-bold text-3xl md:text-4xl text-creamWhite">Our Culinary Gallery</h2>
+        </div>
+        <a href="https://instagram.com" target="_blank" class="mt-4 md:mt-0 flex items-center space-x-2 text-goldYellow font-semibold border-b border-goldYellow hover:text-goldYellow-light hover:border-goldYellow-light transition-all pb-1">
+          <i class="fab fa-instagram"></i>
+          <span>Follow @TheNewBananaLeaf</span>
+        </a>
+      </div>
+
+      <!-- Images Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-6 gap-4">
+        <!-- Item 1 -->
+        <div class="relative group aspect-square rounded-2xl overflow-hidden shadow-lg border border-white/5" data-aos="zoom-in" data-aos-delay="100">
+          <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=400&q=80" alt="Special Dosa" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          <div class="absolute inset-0 bg-darkBg/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <i class="fab fa-instagram text-2xl text-goldYellow"></i>
+          </div>
+        </div>
+        <!-- Item 2 -->
+        <div class="relative group aspect-square rounded-2xl overflow-hidden shadow-lg border border-white/5" data-aos="zoom-in" data-aos-delay="150">
+          <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=400&q=80" alt="Fluffy Idlis" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          <div class="absolute inset-0 bg-darkBg/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <i class="fab fa-instagram text-2xl text-goldYellow"></i>
+          </div>
+        </div>
+        <!-- Item 3 -->
+        <div class="relative group aspect-square rounded-2xl overflow-hidden shadow-lg border border-white/5" data-aos="zoom-in" data-aos-delay="200">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=400&q=80" alt="Filter Coffee" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          <div class="absolute inset-0 bg-darkBg/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <i class="fab fa-instagram text-2xl text-goldYellow"></i>
+          </div>
+        </div>
+        <!-- Item 4 -->
+        <div class="relative group aspect-square rounded-2xl overflow-hidden shadow-lg border border-white/5" data-aos="zoom-in" data-aos-delay="250">
+          <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=400&q=80" alt="Fragrant Rice" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          <div class="absolute inset-0 bg-darkBg/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <i class="fab fa-instagram text-2xl text-goldYellow"></i>
+          </div>
+        </div>
+        <!-- Item 5 -->
+        <div class="relative group aspect-square rounded-2xl overflow-hidden shadow-lg border border-white/5" data-aos="zoom-in" data-aos-delay="300">
+          <img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=400&q=80" alt="Payasam Dessert" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          <div class="absolute inset-0 bg-darkBg/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <i class="fab fa-instagram text-2xl text-goldYellow"></i>
+          </div>
+        </div>
+        <!-- Item 6 -->
+        <div class="relative group aspect-square rounded-2xl overflow-hidden shadow-lg border border-white/5" data-aos="zoom-in" data-aos-delay="350">
+          <img src="https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?auto=format&fit=crop&w=400&q=80" alt="Full Meals" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          <div class="absolute inset-0 bg-darkBg/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <i class="fab fa-instagram text-2xl text-goldYellow"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="bg-darkBg/95 border-t border-white/5 pt-20 pb-10 relative">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+      
+      <!-- Column 1: Info -->
+      <div class="flex flex-col space-y-6">
+        <a href="index.html" class="flex items-center space-x-3">
+          <div class="w-10 h-10 bg-leafGreen rounded-full flex items-center justify-center border border-goldYellow/50">
+            <i class="fas fa-leaf text-goldYellow text-lg"></i>
+          </div>
+          <span class="font-heading font-bold text-lg text-goldYellow tracking-wide">THE NEW BANANA LEAF</span>
+        </a>
+        <p class="text-sm text-creamWhite/50 leading-relaxed">
+          Celebrating authentic South Indian tastes served on traditional leaves with modern luxury fine dining setups.
+        </p>
+        <div class="flex space-x-4">
+          <a href="https://facebook.com" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-goldYellow hover:text-darkBg flex items-center justify-center transition-all"><i class="fab fa-facebook-f text-sm"></i></a>
+          <a href="https://instagram.com" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-goldYellow hover:text-darkBg flex items-center justify-center transition-all"><i class="fab fa-instagram text-sm"></i></a>
+          <a href="https://twitter.com" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-goldYellow hover:text-darkBg flex items-center justify-center transition-all"><i class="fab fa-twitter text-sm"></i></a>
+          <a href="https://youtube.com" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-goldYellow hover:text-darkBg flex items-center justify-center transition-all"><i class="fab fa-youtube text-sm"></i></a>
+        </div>
+      </div>
+
+      <!-- Column 2: Hours -->
+      <div>
+        <h4 class="font-heading font-bold text-goldYellow mb-6 uppercase tracking-wider text-sm">Opening Hours</h4>
+        <ul class="space-y-4 text-sm text-creamWhite/60">
+          <li class="flex justify-between border-b border-white/5 pb-2"><span>Monday - Friday</span> <span>7:00 AM - 11:00 PM</span></li>
+          <li class="flex justify-between border-b border-white/5 pb-2"><span>Saturday - Sunday</span> <span>7:00 AM - 11:30 PM</span></li>
+          <li class="flex justify-between pb-2 text-goldYellow font-medium"><span>Traditional Feast</span> <span>Every Sun 12pm-3pm</span></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Contact Info -->
+      <div>
+        <h4 class="font-heading font-bold text-goldYellow mb-6 uppercase tracking-wider text-sm">Get in Touch</h4>
+        <ul class="space-y-4 text-sm text-creamWhite/60">
+          <li class="flex items-start space-x-3"><i class="fas fa-map-marker-alt text-leafGreen mt-1"></i> <span>12 Green Leaf Avenue, Indiranagar, Bengaluru, KA - 560038</span></li>
+          <li class="flex items-center space-x-3"><i class="fas fa-phone-alt text-leafGreen"></i> <span>+91 98765 43210</span></li>
+          <li class="flex items-center space-x-3"><i class="fas fa-envelope text-leafGreen"></i> <span>dine@newbananaleaf.com</span></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Maps Embed -->
+      <div class="rounded-2xl overflow-hidden border border-white/5 h-44 shadow-lg">
+        <!-- Mock Map (Google Maps API / iframe) -->
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.9268393527267!2d77.63842491535496!3d12.976404718274643!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae16a6bbdd639f%3A0x6b1e5ec602939db2!2sIndiranagar%2C%20Bengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1621258384918!5m2!1sen!2sin" class="w-full h-full filter invert-[90%] grayscale contrast-[120%]" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="border-t border-white/5 pt-8 text-center max-w-7xl mx-auto px-6">
+      <p class="text-xs text-creamWhite/40">&copy; 2026 The New Banana Leaf Hotel. All rights reserved. Made with ❤️ and gold leaf spices.</p>
+    </div>
+  </footer>
+
+  <!-- Today's Special Notification Popup (Left Corner) -->
+  <div id="special-notification" class="fixed bottom-6 left-6 z-50 glass-card p-4 rounded-2xl border border-goldYellow/20 shadow-2xl flex items-start space-x-4 max-w-sm transform translate-x-[-150%] opacity-0 transition-all duration-700">
+    <div class="w-10 h-10 bg-goldYellow/15 border border-goldYellow/30 rounded-xl flex items-center justify-center flex-shrink-0 text-goldYellow">
+      <i class="fas fa-bullhorn animate-bounce"></i>
+    </div>
+    <div class="flex-grow">
+      <h5 class="font-heading font-semibold text-goldYellow text-sm">Today's Special Available</h5>
+      <p class="text-xs text-creamWhite/70 mt-0.5 leading-relaxed">
+        Order our fresh tender-coconut dessert, <strong>Elaneer Payasam</strong>. Stock runs out fast!
+      </p>
+    </div>
+    <button class="close-notification text-creamWhite/40 hover:text-goldYellow text-xs transition-colors flex-shrink-0">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <!-- Floating Actions (Scroll to top and Quick Reservation) -->
+  <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center space-x-4 md:hidden">
+    <a href="pages/contact.html#book-table" class="px-6 py-2.5 bg-leafGreen border border-goldYellow/30 text-creamWhite font-heading font-bold text-xs rounded-full shadow-lg">
+      Book Table
+    </a>
+  </div>
+  
+  <button id="scroll-to-top" class="fixed bottom-6 right-24 z-50 w-12 h-12 rounded-full glass-card border border-goldYellow/20 flex items-center justify-center text-goldYellow shadow-2xl opacity-0 pointer-events-none translate-y-10 transition-all duration-300 hover:bg-goldYellow/10" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up text-lg"></i>
+  </button>
+
+  <!-- AI Suggestion Chatbot (Bottom Right Floating) -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <!-- Chatbot Toggle Icon -->
+    <button id="chatbot-toggle" class="w-14 h-14 bg-leafGreen hover:bg-leafGreen-dark text-goldYellow hover:text-creamWhite rounded-full shadow-2xl flex items-center justify-center border border-goldYellow/40 cursor-pointer transform hover:scale-110 active:scale-95 transition-all duration-300" aria-label="Open chat suggestion AI">
+      <i class="fas fa-robot text-2xl"></i>
+    </button>
+
+    <!-- Chatbot Main Window -->
+    <div id="chatbot-window" class="hidden absolute bottom-0 right-0 w-80 md:w-96 h-[480px] bg-darkBg/95 border border-white/10 rounded-3xl shadow-2xl flex-col overflow-hidden backdrop-blur-md">
+      <!-- Chat Header -->
+      <div class="bg-gradient-to-r from-leafGreen to-leafGreen-dark px-5 py-4 border-b border-goldYellow/20 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="w-9 h-9 bg-white/10 border border-goldYellow/40 rounded-full flex items-center justify-center">
+            <i class="fas fa-leaf text-goldYellow"></i>
+          </div>
+          <div>
+            <h4 class="font-heading font-bold text-sm text-creamWhite leading-tight">Leafy</h4>
+            <span class="text-[9px] text-goldYellow font-semibold uppercase tracking-wider">AI Culinary Suggester</span>
+          </div>
+        </div>
+        <button id="chatbot-close" class="text-creamWhite/70 hover:text-goldYellow transition-colors">
+          <i class="fas fa-times text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Chat Messages Container -->
+      <div id="chat-messages" class="flex-grow p-4 overflow-y-auto space-y-4">
+        <!-- Initial messages will be generated by JS -->
+      </div>
+
+      <!-- Chat Quick Replies -->
+      <div class="px-4 py-2 border-t border-white/5 overflow-x-auto flex space-x-2 no-scrollbar">
+        <button class="quick-reply-btn flex-shrink-0 px-3 py-1 bg-white/5 hover:bg-goldYellow/15 border border-white/10 text-xs rounded-full text-goldYellow font-medium transition-all" data-reply="Recommend something spicy">🔥 Spicy</button>
+        <button class="quick-reply-btn flex-shrink-0 px-3 py-1 bg-white/5 hover:bg-goldYellow/15 border border-white/10 text-xs rounded-full text-goldYellow font-medium transition-all" data-reply="Suggest breakfast items">🥞 Breakfast</button>
+        <button class="quick-reply-btn flex-shrink-0 px-3 py-1 bg-white/5 hover:bg-goldYellow/15 border border-white/10 text-xs rounded-full text-goldYellow font-medium transition-all" data-reply="Feeling tired, what should I eat?">☕ Tired</button>
+        <button class="quick-reply-btn flex-shrink-0 px-3 py-1 bg-white/5 hover:bg-goldYellow/15 border border-white/10 text-xs rounded-full text-goldYellow font-medium transition-all" data-reply="What are your timings?">🕒 Hours</button>
+      </div>
+
+      <!-- Chat Input Form -->
+      <form id="chatbot-form" class="p-3 border-t border-white/10 flex items-center space-x-2 bg-darkBg">
+        <button type="button" id="chatbot-voice-btn" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-goldYellow transition-all" aria-label="Voice typing">
+          <i class="fas fa-microphone"></i>
+        </button>
+        <input type="text" id="chatbot-input" class="flex-grow bg-white/5 border border-white/10 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-goldYellow text-creamWhite placeholder-creamWhite/40" placeholder="Ask Leafy...">
+        <button type="submit" class="w-10 h-10 rounded-full bg-leafGreen hover:bg-leafGreen-dark text-goldYellow hover:text-creamWhite flex items-center justify-center transition-all border border-goldYellow/20" aria-label="Send message">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- core JS scripts (CDNs and modules) -->
+  <!-- GSAP Core -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <!-- GSAP ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+  <!-- Three.js (for WebGL ambient background) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- AOS Scroll Reveals -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+  <!-- Local Custom Modules -->
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/chatbot.js"></script>
+
+</body>
+</html>

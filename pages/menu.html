@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu | The New Banana Leaf Hotel</title>
+  <meta name="description" content="Explore our authentic and luxury South Indian menu at The New Banana Leaf Hotel. Idlis, Dosas, meals on banana leaves, Chinese, and refreshing beverages.">
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- AOS Animation Library -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-darkBg text-creamWhite font-sans select-none overflow-x-hidden">
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor-dot hidden md:block"></div>
+  <div class="custom-cursor-outline hidden md:block"></div>
+
+  <!-- Header / Navigation Bar -->
+  <header id="navbar" class="fixed top-0 left-0 w-full z-50 py-5 transition-all duration-500 bg-transparent">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="../index.html" class="flex items-center space-x-3 group">
+        <div class="w-10 h-10 bg-leafGreen rounded-full flex items-center justify-center border border-goldYellow/50 shadow-lg shadow-leafGreen/30 group-hover:rotate-12 transition-transform duration-300">
+          <i class="fas fa-leaf text-goldYellow text-lg"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-heading font-bold text-lg md:text-xl text-goldYellow tracking-wide leading-none">THE NEW BANANA LEAF</span>
+          <span class="text-[9px] uppercase tracking-widest text-creamWhite/50 mt-1">Authentic Luxury Dining</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden lg:flex items-center space-x-8">
+        <a href="../index.html" class="font-medium text-creamWhite/85 hover:text-goldYellow transition-colors relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-goldYellow hover:after:w-full after:transition-all">Home</a>
+        <a href="menu.html" class="font-medium text-goldYellow hover:text-goldYellow transition-colors relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-goldYellow">Menu</a>
+        <a href="contact.html" class="font-medium text-creamWhite/85 hover:text-goldYellow transition-colors relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-goldYellow hover:after:w-full after:transition-all">Contact Us</a>
+      </nav>
+
+      <!-- Desktop Actions -->
+      <div class="hidden lg:flex items-center space-x-6">
+        <!-- Cart Icon -->
+        <button class="navbar-cart-icon relative w-10 h-10 rounded-full glass-card flex items-center justify-center hover:bg-goldYellow/15 transition-all border border-white/10" aria-label="View Cart">
+          <i class="fas fa-shopping-bag text-goldYellow"></i>
+          <span class="cart-count absolute -top-1 -right-1 w-5 h-5 bg-leafGreen border border-goldYellow/30 rounded-full flex items-center justify-center text-[10px] font-bold text-creamWhite transition-all">0</span>
+        </button>
+        <!-- Theme Toggle -->
+        <button class="theme-toggle-btn w-10 h-10 rounded-full glass-card flex items-center justify-center hover:bg-goldYellow/15 transition-all border border-white/10" aria-label="Toggle Theme">
+          <i class="fas fa-sun text-goldYellow"></i>
+        </button>
+        <!-- Book Table CTA -->
+        <a href="contact.html#book-table" class="btn-glow px-6 py-2.5 bg-leafGreen border border-goldYellow/30 text-creamWhite font-heading font-semibold text-sm rounded-full shadow-lg shadow-leafGreen/40 hover:bg-leafGreen-dark hover:-translate-y-0.5 transform transition-all">
+          Book Table
+        </a>
+      </div>
+
+      <!-- Mobile Controls (Cart, Theme & Hamburger) -->
+      <div class="flex items-center space-x-3 lg:hidden">
+        <!-- Mobile Cart Icon -->
+        <button class="navbar-cart-icon relative w-9 h-9 rounded-full glass-card flex items-center justify-center hover:bg-goldYellow/15 transition-all border border-white/10" aria-label="View Cart">
+          <i class="fas fa-shopping-bag text-goldYellow"></i>
+          <span class="cart-count absolute -top-1 -right-1 w-4.5 h-4.5 bg-leafGreen border border-goldYellow/30 rounded-full flex items-center justify-center text-[9px] font-bold text-creamWhite transition-all">0</span>
+        </button>
+        <!-- Theme Toggle -->
+        <button class="theme-toggle-btn w-9 h-9 rounded-full glass-card flex items-center justify-center hover:bg-goldYellow/15 transition-all border border-white/10" aria-label="Toggle Theme">
+          <i class="fas fa-sun text-goldYellow"></i>
+        </button>
+        <!-- Mobile Menu Toggler -->
+        <button id="mobile-menu-btn" class="w-10 h-10 flex flex-col justify-center items-center space-y-1.5 focus:outline-none" aria-label="Toggle Menu">
+          <span class="w-6 h-0.5 bg-creamWhite transition-all duration-300"></span>
+          <span class="w-6 h-0.5 bg-creamWhite transition-all duration-300"></span>
+          <span class="w-6 h-0.5 bg-creamWhite transition-all duration-300"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-down Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden absolute top-full left-0 w-full bg-darkBg/95 border-b border-white/5 flex-col items-center py-8 space-y-6 shadow-2xl backdrop-blur-lg">
+      <a href="../index.html" class="font-heading font-semibold text-lg text-creamWhite/80 hover:text-goldYellow">Home</a>
+      <a href="menu.html" class="font-heading font-semibold text-lg text-goldYellow">Menu</a>
+      <a href="contact.html" class="font-heading font-semibold text-lg text-creamWhite/80 hover:text-goldYellow">Contact Us</a>
+      <a href="contact.html#book-table" class="px-8 py-3 bg-leafGreen border border-goldYellow/30 text-creamWhite font-heading font-semibold text-sm rounded-full shadow-lg">
+        Book Table
+      </a>
+    </div>
+  </header>
+
+  <!-- Banner Hero Section -->
+  <section class="relative py-28 bg-darkBg overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <div class="w-full h-full bg-cover bg-center filter brightness-[0.25]" style="background-image: url('../images/hero_bg.png');"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-darkBg/10 to-darkBg"></div>
+    </div>
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 text-center pt-10" data-aos="fade-down">
+      <h1 class="font-heading font-black text-4xl sm:text-5xl text-goldYellow tracking-wide mb-4">
+        Our Sacred Menu
+      </h1>
+      <p class="text-sm md:text-base text-creamWhite/60 max-w-lg mx-auto leading-relaxed">
+        Explore a curated spread of delicious delicacies cooked using ancient heritage recipes.
+      </p>
+    </div>
+  </section>
+
+  <!-- Search & Sticky Category Subbar -->
+  <section id="sticky-category-subbar" class="relative z-40 py-4 transition-all duration-300 bg-darkBg border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-4">
+      
+      <!-- Category Tabs (Horizontal scroll on mobile) -->
+      <div class="flex items-center space-x-3 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 no-scrollbar">
+        <button class="menu-tab flex-shrink-0 px-4 py-2 rounded-full border border-goldYellow bg-goldYellow text-darkBg text-xs font-heading font-semibold uppercase tracking-wider transition-all" data-category="all">All</button>
+        <button class="menu-tab flex-shrink-0 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-creamWhite text-xs font-heading font-semibold uppercase tracking-wider hover:border-goldYellow/50 transition-all" data-category="breakfast">Breakfast</button>
+        <button class="menu-tab flex-shrink-0 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-creamWhite text-xs font-heading font-semibold uppercase tracking-wider hover:border-goldYellow/50 transition-all" data-category="lunch">Lunch</button>
+        <button class="menu-tab flex-shrink-0 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-creamWhite text-xs font-heading font-semibold uppercase tracking-wider hover:border-goldYellow/50 transition-all" data-category="dinner">Dinner</button>
+        <button class="menu-tab flex-shrink-0 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-creamWhite text-xs font-heading font-semibold uppercase tracking-wider hover:border-goldYellow/50 transition-all" data-category="specials">Specials</button>
+        <button class="menu-tab flex-shrink-0 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-creamWhite text-xs font-heading font-semibold uppercase tracking-wider hover:border-goldYellow/50 transition-all" data-category="chinese">Chinese</button>
+        <button class="menu-tab flex-shrink-0 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-creamWhite text-xs font-heading font-semibold uppercase tracking-wider hover:border-goldYellow/50 transition-all" data-category="beverages">Beverages</button>
+      </div>
+
+      <!-- Search Input -->
+      <div class="relative w-full md:w-80">
+        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-creamWhite/40 text-sm"></i>
+        <input type="text" id="menu-search-input" class="w-full bg-white/5 border border-white/10 focus:border-goldYellow text-sm text-creamWhite rounded-full pl-10 pr-4 py-2.5 focus:outline-none transition-all" placeholder="Search dishes...">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Menu Dishes Grid -->
+  <section class="py-16 relative">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
+
+        <!-- Card 1: Idli Vada (Breakfast) -->
+        <div class="menu-card glass-card rounded-3xl overflow-hidden p-5 border border-white/5 group hover:border-goldYellow/30 hover:shadow-2xl transition-all" data-category="breakfast" data-aos="fade-up">
+          <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-4">
+            <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=400&q=80" alt="Idli Vada Combo" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute bottom-3 right-3 bg-leafGreen border border-goldYellow/40 px-2.5 py-1 rounded-full text-xs font-heading font-bold text-creamWhite shadow-lg">₹100</div>
+          </div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] uppercase tracking-widest text-goldYellow font-semibold">Breakfast</span>
+            <div class="flex items-center space-x-1 text-goldYellow text-[10px]"><i class="fas fa-star"></i><span class="text-creamWhite">4.7</span></div>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-creamWhite mb-2 group-hover:text-goldYellow transition-colors">Idli-Vada Combo</h3>
+          <p class="text-xs text-creamWhite/60 leading-relaxed mb-4">Two fluffy steamed rice cakes and one crispy lentil doughnut served with Sambhar and coconut chutney.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] text-leafGreen-light font-semibold"><i class="fas fa-circle text-[6px] mr-1 text-leafGreen"></i> Pure Veg</span>
+            <button class="add-to-cart-btn w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-goldYellow hover:text-darkBg flex items-center justify-center transition-all">
+              <i class="fas fa-shopping-bag text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Ghee Roast Dosa (Breakfast) -->
+        <div class="menu-card glass-card rounded-3xl overflow-hidden p-5 border border-white/5 group hover:border-goldYellow/30 hover:shadow-2xl transition-all" data-category="breakfast" data-aos="fade-up" data-aos-delay="50">
+          <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-4">
+            <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=400&q=80" alt="Ghee Roast Dosa" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute bottom-3 right-3 bg-leafGreen border border-goldYellow/40 px-2.5 py-1 rounded-full text-xs font-heading font-bold text-creamWhite shadow-lg">₹180</div>
+          </div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] uppercase tracking-widest text-goldYellow font-semibold">Breakfast</span>
+            <div class="flex items-center space-x-1 text-goldYellow text-[10px]"><i class="fas fa-star"></i><span class="text-creamWhite">4.9</span></div>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-creamWhite mb-2 group-hover:text-goldYellow transition-colors">Ghee Roast Masala Dosa</h3>
+          <p class="text-xs text-creamWhite/60 leading-relaxed mb-4">Crispy golden crepe brushed with clarified organic ghee, stuffed with seasoned potato mash.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] text-leafGreen-light font-semibold"><i class="fas fa-circle text-[6px] mr-1 text-leafGreen"></i> Pure Veg</span>
+            <button class="add-to-cart-btn w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-goldYellow hover:text-darkBg flex items-center justify-center transition-all">
+              <i class="fas fa-shopping-bag text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3: Rava Khara Bhath (Breakfast) -->
+        <div class="menu-card glass-card rounded-3xl overflow-hidden p-5 border border-white/5 group hover:border-goldYellow/30 hover:shadow-2xl transition-all" data-category="breakfast" data-aos="fade-up" data-aos-delay="100">
+          <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-4">
+            <img src="https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?auto=format&fit=crop&w=400&q=80" alt="Khara Bhath" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute bottom-3 right-3 bg-leafGreen border border-goldYellow/40 px-2.5 py-1 rounded-full text-xs font-heading font-bold text-creamWhite shadow-lg">₹90</div>
+          </div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] uppercase tracking-widest text-goldYellow font-semibold">Breakfast</span>
+            <div class="flex items-center space-x-1 text-goldYellow text-[10px]"><i class="fas fa-star"></i><span class="text-creamWhite">4.6</span></div>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-creamWhite mb-2 group-hover:text-goldYellow transition-colors">Rava Khara Bhath</h3>
+          <p class="text-xs text-creamWhite/60 leading-relaxed mb-4">Roasted semolina cooked with ghee, mixed vegetables, curry leaves, and mustard seeds.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] text-leafGreen-light font-semibold"><i class="fas fa-circle text-[6px] mr-1 text-leafGreen"></i> Pure Veg</span>
+            <button class="add-to-cart-btn w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-goldYellow hover:text-darkBg flex items-center justify-center transition-all">
+              <i class="fas fa-shopping-bag text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 4: Andhra Veg Meals (Lunch) -->
+        <div class="menu-card glass-card rounded-3xl overflow-hidden p-5 border border-white/5 group hover:border-goldYellow/30 hover:shadow-2xl transition-all" data-category="lunch" data-aos="fade-up">
+          <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-4">
+            <img src="https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?auto=format&fit=crop&w=400&q=80" alt="Andhra Veg Meals" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute bottom-3 right-3 bg-leafGreen border border-goldYellow/40 px-2.5 py-1 rounded-full text-xs font-heading font-bold text-creamWhite shadow-lg">₹220</div>
+          </div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] uppercase tracking-widest text-goldYellow font-semibold">Lunch</span>
+            <div class="flex items-center space-x-1 text-goldYellow text-[10px]"><i class="fas fa-star"></i><span class="text-creamWhite">4.8</span></div>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-creamWhite mb-2 group-hover:text-goldYellow transition-colors">Andhra Veg Meals</h3>
+          <p class="text-xs text-creamWhite/60 leading-relaxed mb-4">Traditional meals served with rice, pappu, ghee, sambhar, rasam, curries, and podi on leaf.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] text-leafGreen-light font-semibold"><i class="fas fa-circle text-[6px] mr-1 text-leafGreen"></i> Pure Veg</span>
+            <button class="add-to-cart-btn w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-goldYellow hover:text-darkBg flex items-center justify-center transition-all">
+              <i class="fas fa-shopping-bag text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 5: Royal South Indian Thali (Lunch / Specials) -->
+        <div class="menu-card glass-card rounded-3xl overflow-hidden p-5 border border-white/5 group hover:border-goldYellow/30 hover:shadow-2xl transition-all" data-category="specials" data-aos="fade-up" data-aos-delay="50">
+          <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-4">
+            <img src="../images/golden_plate.png" alt="Royal Thali" class="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute bottom-3 right-3 bg-leafGreen border border-goldYellow/40 px-2.5 py-1 rounded-full text-xs font-heading font-bold text-creamWhite shadow-lg">₹350</div>
+          </div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] uppercase tracking-widest text-goldYellow font-semibold">Specials</span>
+            <div class="flex items-center space-x-1 text-goldYellow text-[10px]"><i class="fas fa-star"></i><span class="text-creamWhite">5.0</span></div>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-creamWhite mb-2 group-hover:text-goldYellow transition-colors">Royal South Indian Thali</h3>
+          <p class="text-xs text-creamWhite/60 leading-relaxed mb-4">A premium feast of 12 traditional delicacies including Ponni Rice, Sambhar, Rasam, Avial, Kootu, and Payasam.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] text-leafGreen-light font-semibold"><i class="fas fa-circle text-[6px] mr-1 text-leafGreen"></i> Pure Veg</span>
+            <button class="add-to-cart-btn w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-goldYellow hover:text-darkBg flex items-center justify-center transition-all">
+              <i class="fas fa-shopping-bag text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 6: Hyderabadi Chicken Biryani (Lunch) -->
+        <div class="menu-card glass-card rounded-3xl overflow-hidden p-5 border border-white/5 group hover:border-goldYellow/30 hover:shadow-2xl transition-all" data-category="lunch" data-aos="fade-up" data-aos-delay="100">
+          <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-4">
+            <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=400&q=80" alt="Biryani" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute bottom-3 right-3 bg-leafGreen border border-goldYellow/40 px-2.5 py-1 rounded-full text-xs font-heading font-bold text-creamWhite shadow-lg">₹320</div>
+          </div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] uppercase tracking-widest text-goldYellow font-semibold">Lunch</span>
+            <div class="flex items-center space-x-1 text-goldYellow text-[10px]"><i class="fas fa-star"></i><span class="text-creamWhite">4.8</span></div>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-creamWhite mb-2 group-hover:text-goldYellow transition-colors">Hyderabadi Chicken Biryani</h3>
+          <p class="text-xs text-creamWhite/60 leading-relaxed mb-4">Fragrant basmati rice slow cooked under 'dum' with spices, fresh herbs, and marinated tender chicken pieces.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] text-red-400 font-semibold"><i class="fas fa-circle text-[6px] mr-1 text-red-500"></i> Non-Veg</span>
+            <button class="add-to-cart-btn w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-goldYellow hover:text-darkBg flex items-center justify-center transition-all">
+              <i class="fas fa-shopping-bag text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 7: Malabar Parotta with Kurma (Dinner) -->
+        <div class="menu-card glass-card rounded-3xl overflow-hidden p-5 border border-white/5 group hover:border-goldYellow/30 hover:shadow-2xl transition-all" data-category="dinner" data-aos="fade-up">
+          <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-4">
+            <img src="https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?auto=format&fit=crop&w=400&q=80" alt="Parotta" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute bottom-3 right-3 bg-leafGreen border border-goldYellow/40 px-2.5 py-1 rounded-full text-xs font-heading font-bold text-creamWhite shadow-lg">₹150</div>
+          </div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] uppercase tracking-widest text-goldYellow font-semibold">Dinner</span>
+            <div class="flex items-center space-x-1 text-goldYellow text-[10px]"><i class="fas fa-star"></i><span class="text-creamWhite">4.7</span></div>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-creamWhite mb-2 group-hover:text-goldYellow transition-colors">Malabar Parotta (2pcs)</h3>
+          <p class="text-xs text-creamWhite/60 leading-relaxed mb-4">Flaky, multi-layered flatbread hand-stretched and griddled with ghee, served with vegetable kurma.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] text-leafGreen-light font-semibold"><i class="fas fa-circle text-[6px] mr-1 text-leafGreen"></i> Pure Veg</span>
+            <button class="add-to-cart-btn w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-goldYellow hover:text-darkBg flex items-center justify-center transition-all">
+              <i class="fas fa-shopping-bag text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 8: Guntur Chilli Dosa (Specials) -->
+        <div class="menu-card glass-card rounded-3xl overflow-hidden p-5 border border-white/5 group hover:border-goldYellow/30 hover:shadow-2xl transition-all" data-category="specials" data-aos="fade-up" data-aos-delay="50">
+          <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-4">
+            <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=400&q=80" alt="Guntur Chilli Dosa" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute bottom-3 right-3 bg-leafGreen border border-goldYellow/40 px-2.5 py-1 rounded-full text-xs font-heading font-bold text-creamWhite shadow-lg">₹190</div>
+          </div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] uppercase tracking-widest text-goldYellow font-semibold">Specials</span>
+            <div class="flex items-center space-x-1 text-goldYellow text-[10px]"><i class="fas fa-star"></i><span class="text-creamWhite">4.8</span></div>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-creamWhite mb-2 group-hover:text-goldYellow transition-colors">Guntur Chilli Dosa</h3>
+          <p class="text-xs text-creamWhite/60 leading-relaxed mb-4">Crispy golden crepe layered with fiery spicy red chili paste from Guntur, served with peanut chutney.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] text-leafGreen-light font-semibold"><i class="fas fa-circle text-[6px] mr-1 text-leafGreen"></i> Pure Veg</span>
+            <button class="add-to-cart-btn w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-goldYellow hover:text-darkBg flex items-center justify-center transition-all">
+              <i class="fas fa-shopping-bag text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 9: Chicken Ghee Roast (Specials) -->
+        <div class="menu-card glass-card rounded-3xl overflow-hidden p-5 border border-white/5 group hover:border-goldYellow/30 hover:shadow-2xl transition-all" data-category="specials" data-aos="fade-up" data-aos-delay="100">
+          <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-4">
+            <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=400&q=80" alt="Chicken Roast" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute bottom-3 right-3 bg-leafGreen border border-goldYellow/40 px-2.5 py-1 rounded-full text-xs font-heading font-bold text-creamWhite shadow-lg">₹340</div>
+          </div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] uppercase tracking-widest text-goldYellow font-semibold">Specials</span>
+            <div class="flex items-center space-x-1 text-goldYellow text-[10px]"><i class="fas fa-star"></i><span class="text-creamWhite">4.9</span></div>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-creamWhite mb-2 group-hover:text-goldYellow transition-colors">Chicken Ghee Roast</h3>
+          <p class="text-xs text-creamWhite/60 leading-relaxed mb-4">Succulent chicken pieces slow-cooked in rich Mangalorean spices and a generous amount of pure clarified ghee.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] text-red-400 font-semibold"><i class="fas fa-circle text-[6px] mr-1 text-red-500"></i> Non-Veg</span>
+            <button class="add-to-cart-btn w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-goldYellow hover:text-darkBg flex items-center justify-center transition-all">
+              <i class="fas fa-shopping-bag text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 10: Gobi Manchurian (Chinese) -->
+        <div class="menu-card glass-card rounded-3xl overflow-hidden p-5 border border-white/5 group hover:border-goldYellow/30 hover:shadow-2xl transition-all" data-category="chinese" data-aos="fade-up">
+          <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-4">
+            <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=400&q=80" alt="Gobi Manchurian" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute bottom-3 right-3 bg-leafGreen border border-goldYellow/40 px-2.5 py-1 rounded-full text-xs font-heading font-bold text-creamWhite shadow-lg">₹170</div>
+          </div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] uppercase tracking-widest text-goldYellow font-semibold">Chinese</span>
+            <div class="flex items-center space-x-1 text-goldYellow text-[10px]"><i class="fas fa-star"></i><span class="text-creamWhite">4.5</span></div>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-creamWhite mb-2 group-hover:text-goldYellow transition-colors">Gobi Manchurian Dry</h3>
+          <p class="text-xs text-creamWhite/60 leading-relaxed mb-4">Crispy fried cauliflower florets tossed in a sweet, tangy, and slightly spicy Indo-Chinese sauce.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] text-leafGreen-light font-semibold"><i class="fas fa-circle text-[6px] mr-1 text-leafGreen"></i> Pure Veg</span>
+            <button class="add-to-cart-btn w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-goldYellow hover:text-darkBg flex items-center justify-center transition-all">
+              <i class="fas fa-shopping-bag text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 11: Filter Coffee (Beverages) -->
+        <div class="menu-card glass-card rounded-3xl overflow-hidden p-5 border border-white/5 group hover:border-goldYellow/30 hover:shadow-2xl transition-all" data-category="beverages" data-aos="fade-up" data-aos-delay="50">
+          <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-4">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=400&q=80" alt="Filter Coffee" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute bottom-3 right-3 bg-leafGreen border border-goldYellow/40 px-2.5 py-1 rounded-full text-xs font-heading font-bold text-creamWhite shadow-lg">₹60</div>
+          </div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] uppercase tracking-widest text-goldYellow font-semibold">Beverages</span>
+            <div class="flex items-center space-x-1 text-goldYellow text-[10px]"><i class="fas fa-star"></i><span class="text-creamWhite">5.0</span></div>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-creamWhite mb-2 group-hover:text-goldYellow transition-colors">Traditional Filter Coffee</h3>
+          <p class="text-xs text-creamWhite/60 leading-relaxed mb-4">Authentic chicory mixed coffee brewed in a brass filter, frothed with hot milk, served in a brass tumbler.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] text-leafGreen-light font-semibold"><i class="fas fa-circle text-[6px] mr-1 text-leafGreen"></i> Pure Veg</span>
+            <button class="add-to-cart-btn w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-goldYellow hover:text-darkBg flex items-center justify-center transition-all">
+              <i class="fas fa-shopping-bag text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 12: Elaneer Payasam (Beverages / Specials) -->
+        <div class="menu-card glass-card rounded-3xl overflow-hidden p-5 border border-white/5 group hover:border-goldYellow/30 hover:shadow-2xl transition-all" data-category="beverages" data-aos="fade-up" data-aos-delay="100">
+          <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-4">
+            <img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=400&q=80" alt="Elaneer Payasam" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute bottom-3 right-3 bg-leafGreen border border-goldYellow/40 px-2.5 py-1 rounded-full text-xs font-heading font-bold text-creamWhite shadow-lg">₹140</div>
+          </div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] uppercase tracking-widest text-goldYellow font-semibold">Beverages</span>
+            <div class="flex items-center space-x-1 text-goldYellow text-[10px]"><i class="fas fa-star"></i><span class="text-creamWhite">4.8</span></div>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-creamWhite mb-2 group-hover:text-goldYellow transition-colors">Elaneer Payasam</h3>
+          <p class="text-xs text-creamWhite/60 leading-relaxed mb-4">Sweet tender coconut pudding made with thick milk, cardamom, and roasted cashews. Served chilled.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] text-leafGreen-light font-semibold"><i class="fas fa-circle text-[6px] mr-1 text-leafGreen"></i> Pure Veg</span>
+            <button class="add-to-cart-btn w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-goldYellow hover:text-darkBg flex items-center justify-center transition-all">
+              <i class="fas fa-shopping-bag text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="bg-darkBg/95 border-t border-white/5 pt-20 pb-10 relative">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+      <!-- Column 1 -->
+      <div class="flex flex-col space-y-6">
+        <a href="../index.html" class="flex items-center space-x-3">
+          <div class="w-10 h-10 bg-leafGreen rounded-full flex items-center justify-center border border-goldYellow/50">
+            <i class="fas fa-leaf text-goldYellow text-lg"></i>
+          </div>
+          <span class="font-heading font-bold text-lg text-goldYellow tracking-wide">THE NEW BANANA LEAF</span>
+        </a>
+        <p class="text-sm text-creamWhite/50 leading-relaxed">
+          Celebrating authentic South Indian tastes served on traditional leaves with modern luxury fine dining setups.
+        </p>
+        <div class="flex space-x-4">
+          <a href="https://facebook.com" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-goldYellow hover:text-darkBg flex items-center justify-center transition-all"><i class="fab fa-facebook-f text-sm"></i></a>
+          <a href="https://instagram.com" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-goldYellow hover:text-darkBg flex items-center justify-center transition-all"><i class="fab fa-instagram text-sm"></i></a>
+          <a href="https://twitter.com" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-goldYellow hover:text-darkBg flex items-center justify-center transition-all"><i class="fab fa-twitter text-sm"></i></a>
+        </div>
+      </div>
+
+      <!-- Column 2 -->
+      <div>
+        <h4 class="font-heading font-bold text-goldYellow mb-6 uppercase tracking-wider text-sm">Opening Hours</h4>
+        <ul class="space-y-4 text-sm text-creamWhite/60">
+          <li class="flex justify-between border-b border-white/5 pb-2"><span>Monday - Friday</span> <span>7:00 AM - 11:00 PM</span></li>
+          <li class="flex justify-between border-b border-white/5 pb-2"><span>Saturday - Sunday</span> <span>7:00 AM - 11:30 PM</span></li>
+          <li class="flex justify-between pb-2 text-goldYellow font-medium"><span>Traditional Feast</span> <span>Every Sun 12pm-3pm</span></li>
+        </ul>
+      </div>
+
+      <!-- Column 3 -->
+      <div>
+        <h4 class="font-heading font-bold text-goldYellow mb-6 uppercase tracking-wider text-sm">Get in Touch</h4>
+        <ul class="space-y-4 text-sm text-creamWhite/60">
+          <li class="flex items-start space-x-3"><i class="fas fa-map-marker-alt text-leafGreen mt-1"></i> <span>12 Green Leaf Avenue, Indiranagar, Bengaluru, KA - 560038</span></li>
+          <li class="flex items-center space-x-3"><i class="fas fa-phone-alt text-leafGreen"></i> <span>+91 98765 43210</span></li>
+        </ul>
+      </div>
+
+      <!-- Column 4 -->
+      <div class="rounded-2xl overflow-hidden border border-white/5 h-44 shadow-lg">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.9268393527267!2d77.63842491535496!3d12.976404718274643!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae16a6bbdd639f%3A0x6b1e5ec602939db2!2sIndiranagar%2C%20Bengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1621258384918!5m2!1sen!2sin" class="w-full h-full filter invert-[90%] grayscale contrast-[120%]" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="border-t border-white/5 pt-8 text-center max-w-7xl mx-auto px-6">
+      <p class="text-xs text-creamWhite/40">&copy; 2026 The New Banana Leaf Hotel. All rights reserved. Made with ❤️ and gold leaf spices.</p>
+    </div>
+  </footer>
+
+  <!-- Floating Actions (Scroll to top and Quick Reservation) -->
+  <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center space-x-4 md:hidden">
+    <a href="contact.html#book-table" class="px-6 py-2.5 bg-leafGreen border border-goldYellow/30 text-creamWhite font-heading font-bold text-xs rounded-full shadow-lg">
+      Book Table
+    </a>
+  </div>
+  
+  <button id="scroll-to-top" class="fixed bottom-6 right-24 z-50 w-12 h-12 rounded-full glass-card border border-goldYellow/20 flex items-center justify-center text-goldYellow shadow-2xl opacity-0 pointer-events-none translate-y-10 transition-all duration-300 hover:bg-goldYellow/10" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up text-lg"></i>
+  </button>
+
+  <!-- AI Suggestion Chatbot (Bottom Right Floating) -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <button id="chatbot-toggle" class="w-14 h-14 bg-leafGreen hover:bg-leafGreen-dark text-goldYellow hover:text-creamWhite rounded-full shadow-2xl flex items-center justify-center border border-goldYellow/40 cursor-pointer transform hover:scale-110 active:scale-95 transition-all duration-300" aria-label="Open chat suggestion AI">
+      <i class="fas fa-robot text-2xl"></i>
+    </button>
+
+    <div id="chatbot-window" class="hidden absolute bottom-0 right-0 w-80 md:w-96 h-[480px] bg-darkBg/95 border border-white/10 rounded-3xl shadow-2xl flex-col overflow-hidden backdrop-blur-md">
+      <div class="bg-gradient-to-r from-leafGreen to-leafGreen-dark px-5 py-4 border-b border-goldYellow/20 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="w-9 h-9 bg-white/10 border border-goldYellow/40 rounded-full flex items-center justify-center">
+            <i class="fas fa-leaf text-goldYellow"></i>
+          </div>
+          <div>
+            <h4 class="font-heading font-bold text-sm text-creamWhite leading-tight">Leafy</h4>
+            <span class="text-[9px] text-goldYellow font-semibold uppercase tracking-wider">AI Culinary Suggester</span>
+          </div>
+        </div>
+        <button id="chatbot-close" class="text-creamWhite/70 hover:text-goldYellow transition-colors">
+          <i class="fas fa-times text-lg"></i>
+        </button>
+      </div>
+
+      <div id="chat-messages" class="flex-grow p-4 overflow-y-auto space-y-4"></div>
+
+      <div class="px-4 py-2 border-t border-white/5 overflow-x-auto flex space-x-2 no-scrollbar">
+        <button class="quick-reply-btn flex-shrink-0 px-3 py-1 bg-white/5 hover:bg-goldYellow/15 border border-white/10 text-xs rounded-full text-goldYellow font-medium transition-all" data-reply="Recommend something spicy">🔥 Spicy</button>
+        <button class="quick-reply-btn flex-shrink-0 px-3 py-1 bg-white/5 hover:bg-goldYellow/15 border border-white/10 text-xs rounded-full text-goldYellow font-medium transition-all" data-reply="Suggest breakfast items">🥞 Breakfast</button>
+        <button class="quick-reply-btn flex-shrink-0 px-3 py-1 bg-white/5 hover:bg-goldYellow/15 border border-white/10 text-xs rounded-full text-goldYellow font-medium transition-all" data-reply="Feeling tired, what should I eat?">☕ Tired</button>
+        <button class="quick-reply-btn flex-shrink-0 px-3 py-1 bg-white/5 hover:bg-goldYellow/15 border border-white/10 text-xs rounded-full text-goldYellow font-medium transition-all" data-reply="What are your timings?">🕒 Hours</button>
+      </div>
+
+      <form id="chatbot-form" class="p-3 border-t border-white/10 flex items-center space-x-2 bg-darkBg">
+        <button type="button" id="chatbot-voice-btn" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-goldYellow transition-all" aria-label="Voice typing">
+          <i class="fas fa-microphone"></i>
+        </button>
+        <input type="text" id="chatbot-input" class="flex-grow bg-white/5 border border-white/10 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-goldYellow text-creamWhite placeholder-creamWhite/40" placeholder="Ask Leafy...">
+        <button type="submit" class="w-10 h-10 rounded-full bg-leafGreen hover:bg-leafGreen-dark text-goldYellow hover:text-creamWhite flex items-center justify-center transition-all border border-goldYellow/20" aria-label="Send message">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- core JS scripts (CDNs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+  <!-- Local Custom Modules -->
+  <script src="../js/main.js"></script>
+  <script src="../js/menu.js"></script>
+  <script src="../js/chatbot.js"></script>
+</body>
+</html>
